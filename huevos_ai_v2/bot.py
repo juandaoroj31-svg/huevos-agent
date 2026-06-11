@@ -305,18 +305,14 @@ def handle_command(cmd: str, params: dict) -> str:
 
         elif cmd == "cambiar_precio":
             h = actualizar_precio(params["producto"], params["precio"])
-            ant = f"
-Antes: ${h["precio_anterior"]:,.0f}" if h["precio_anterior"] else ""
+            ant = f"\nAntes: ${h['precio_anterior']:,.0f}" if h["precio_anterior"] else ""
+            prod_title = params["producto"].title()
+            precio_nuevo = params["precio"]
             return (
-                f"💲 *Precio actualizado*
-"
-                f"━━━━━━━━━━━━━━━
-"
-                f"📦 Producto: {params["producto"].title()}
-"
-                f"✅ Nuevo precio: *${params["precio"]:,.0f}*{ant}
-
-"
+                f"💲 *Precio actualizado*\n"
+                f"━━━━━━━━━━━━━━━\n"
+                f"📦 Producto: {prod_title}\n"
+                f"✅ Nuevo precio: *${precio_nuevo:,.0f}*{ant}\n\n"
                 f"Todas las ventas siguientes usarán este precio."
             )
 
@@ -405,17 +401,13 @@ def _formato_deudas() -> str:
 
 def _formato_precios() -> str:
     precios = get_precios()
-    lines = ["💲 *Precios actuales*
-━━━━━━━━━━━━━━━"]
+    lines = ["💲 *Precios actuales*\n━━━━━━━━━━━━━━━"]
     emojis = {"canasta": "🧺", "cubeta": "🪣", "huevo": "🥚"}
     for prod, data in precios.items():
         e = emojis.get(prod, "📦")
         lines.append(f"{e} {prod.title()}: *${data['precio']:,.0f}* ({data['huevos']} huevos)")
-    lines.append("
-Para cambiar escribe:
-_precio canasta 9500_")
-    return "
-".join(lines)
+    lines.append("\nPara cambiar escribe:\n_precio canasta 9500_")
+    return "\n".join(lines)
 
 
 def _formato_historial_precios(producto: str = None) -> str:
@@ -424,13 +416,11 @@ def _formato_historial_precios(producto: str = None) -> str:
         prod_txt = producto or "todos"
         return f"📋 No hay cambios de precio registrados para {prod_txt}."
     titulo = f"precio {producto}" if producto else "todos los productos"
-    lines = [f"📋 *Historial de precios — {titulo}*
-━━━━━━━━━━━━━━━"]
+    lines = [f"📋 *Historial de precios — {titulo}*\n━━━━━━━━━━━━━━━"]
     for h in hist:
         ant = f"${h['precio_anterior']:,.0f} → " if h["precio_anterior"] else ""
         lines.append(f"• {h['fecha']} | {h['producto'].title()}: {ant}*${h['precio_nuevo']:,.0f}*")
-    return "
-".join(lines)
+    return "\n".join(lines)
 
 
 def _menu_ayuda() -> str:
